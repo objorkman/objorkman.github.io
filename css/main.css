@@ -70,35 +70,107 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-a {
-  color: #1772d0;
-  text-decoration: none;
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --text: #000;
+  --link: #1772d0;
+  --link-active: #a85400;
 }
 
-a:focus,
-a:hover {
-  color: #f09228;
-  text-decoration: none;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181b;
+    --text: #e8eaec;
+    --link: #7db5f2;
+    --link-active: #f09228;
+  }
 }
 
-body,
-td,
-th,
-tr,
-p,
-a {
+body {
+  margin: 0;
+  padding: 8.75rem 1rem 2rem;
+  background: var(--bg);
+  color: var(--text);
   font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
-td,
-th,
-tr {
-  padding: 10px;
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
-table {
-  border: 1px solid black;
+a:focus-visible,
+a:hover {
+  color: var(--link-active);
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--link);
+  color: var(--bg);
+}
+
+/* Double border */
+.frame {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 12px;
+  border: 1px solid var(--text);
+}
+
+.frame-inner {
+  padding: 1.75rem 0.75rem 1.25rem;
+  border: 1px solid var(--text);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Padding gives each link a comfortable tap target */
+.links a {
+  display: inline-block;
+  padding: 0.65rem 0;
+}
+
+.links li + li::before {
+  content: "/";
+  margin: 0 0.55em;
+}
+
+/* Phones: email on its own line, the other links below it */
+@media (max-width: 27rem) {
+  .links li:first-child {
+    flex-basis: 100%;
+  }
+
+  .links li:nth-child(2)::before {
+    content: none;
+  }
 }
 
 strong {
@@ -115,11 +187,6 @@ papertitle {
   font-family: 'Lato', Verdana, Helvetica, sans-serif;
   font-size: 14px;
   font-weight: 700
-}
-
-name {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 28px;
 }
 
 .one {
